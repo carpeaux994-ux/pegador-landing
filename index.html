@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clique Automatizado — Teste Grátis e Pagamento Único para Motoristas</title>
+  <title>Filtra Corrida — Selecione as Melhores Corridas em Todas as Plataformas</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <style>
     :root {
       --bg: #0b0f14;
@@ -14,6 +16,8 @@
       --cyan: #29a8ff;
       --emerald: #10b981;
       --violet: #7c5dfa;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
       --border: rgba(148, 163, 184, 0.14);
     }
 
@@ -55,6 +59,9 @@
     }
 
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       font-size: 1.25rem;
       font-weight: 800;
       letter-spacing: 0.4px;
@@ -132,7 +139,7 @@
     .lead {
       color: var(--muted);
       font-size: 1.08rem;
-      max-width: 750px;
+      max-width: 760px;
       margin-bottom: 28px;
     }
 
@@ -148,7 +155,7 @@
       border: 1px solid rgba(16, 185, 129, 0.35);
       border-radius: 12px;
       padding: 14px 18px;
-      max-width: 750px;
+      max-width: 760px;
       font-size: 0.96rem;
       color: #e2e8f0;
     }
@@ -171,37 +178,266 @@
     .section-sub {
       color: var(--muted);
       margin-bottom: 24px;
-      max-width: 740px;
+      max-width: 750px;
     }
 
-    .grid-3 {
+    /* Grade 2x2 com 4 etapas amplas */
+    .steps-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .steps-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .step-card {
+      background: linear-gradient(160deg, #121a26, #0e141d);
+      border: 1px solid rgba(41, 168, 255, 0.26);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       gap: 16px;
+    }
+
+    .step-card.emerald-border {
+      border-color: rgba(16, 185, 129, 0.38);
+    }
+
+    .step-card.violet-border {
+      border-color: rgba(124, 93, 250, 0.38);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .step-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(41, 168, 255, 0.14);
+      color: #7dd3fc;
+    }
+
+    .step-visual {
+      background: #0b1017;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      min-height: 176px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .rules-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .rule-box {
+      background: var(--surface-2);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 9px;
+      padding: 8px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .rule-box.typing {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(41, 168, 255, 0.22);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .rule-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #f8fafc;
+      min-height: 22px;
+    }
+
+    .caret {
+      display: inline-block;
+      width: 2px;
+      height: 14px;
+      background: var(--cyan);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blink 0.85s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .split-bar {
+      background: rgba(124, 93, 250, 0.09);
+      border: 1px solid rgba(124, 93, 250, 0.28);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .split-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #ddd6fe;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .offer-card-preview {
+      background: #121b28;
+      border: 1px solid rgba(41, 168, 255, 0.4);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .offer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .offer-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(41, 168, 255, 0.16);
+      color: #7dd3fc;
+    }
+
+    .offer-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 8px;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .stat-box strong {
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+    }
+
+    .check-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .ok-badge {
+      color: #34d399;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .bad-badge {
+      color: #fda4af;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .driver-decision-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .driver-svg {
+      width: 92px;
+      height: 92px;
+      flex-shrink: 0;
+    }
+
+    .verdict-banner {
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .verdict-good {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #34d399;
+    }
+
+    .verdict-skip {
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+    }
+
+    .step-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .step-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 20px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-    }
-
-    .card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
     }
 
     .free-box {
@@ -403,7 +639,9 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="#">Clique <span>Automatizado</span></a>
+      <a class="brand" href="#">
+        Filtra <span>Corrida</span>
+      </a>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <a class="btn btn-ghost" href="#oferta">Pagamento Único</a>
         <a class="btn btn-cyan" href="#teste-gratis">Teste Grátis</a>
@@ -414,19 +652,20 @@
   <main>
     <section class="hero" style="border-top:none;">
       <div class="container">
-        <span class="badge">Teste Gratuito • Uber, 99, Urbano Norte e SIM Passageiro</span>
-        <h1>Teste grátis na prática: na rua, <span class="highlight">velocidade no clique</span> coloca você na frente.</h1>
+        <span class="badge">Teste Gratuito • Funciona em Todas as Plataformas</span>
+        <h1>Chega de fazer conta de cabeça: <span class="highlight">selecione as melhores corridas</span> na hora.</h1>
         <p class="lead">
-          Baixe o aplicativo <strong>Clique Automatizado</strong>, teste no seu dia a dia e sinta a diferença de ler
-          a chamada na hora, avaliar valor por KM, embarque, destino e retorno em frações de segundo — saindo na frente
-          enquanto outros motoristas ainda estão tentando entender o card.
+          Dentro do aplicativo <strong>Filtra Corrida</strong>, você define seus próprios critérios — como ganho por KM,
+          valor mínimo da corrida, ganho por hora e a separação entre <strong>corrida curta</strong> e
+          <strong>corrida longa</strong>. Quando a chamada aparece no card, o aplicativo avalia e mostra direto se a
+          corrida compensa mais ou menos, para você escolher as melhores corridas sem calcular de cabeça.
         </p>
         <div class="hero-actions">
           <a class="btn btn-emerald" id="btn-hero-download" href="#teste-gratis">Baixar o Aplicativo Grátis</a>
-          <a class="btn btn-ghost" href="#como-funciona">Como Funciona</a>
+          <a class="btn btn-ghost" href="#como-funciona">Ver as 4 Etapas</a>
         </div>
         <div class="trial-banner">
-          <strong>Teste gratuito de verdade:</strong> aproveite por <strong>2 dias de uso ou 40 corridas aceitas</strong>
+          <strong>Teste gratuito de verdade:</strong> aproveite por <strong>2 dias de uso ou 40 corridas selecionadas</strong>
           (o que ocorrer primeiro) — e depois, se quiser continuar, é <strong>pagamento único, sem assinatura</strong>.
         </div>
       </div>
@@ -434,30 +673,179 @@
 
     <section id="como-funciona">
       <div class="container">
-        <h2>Por que testar o Clique Automatizado na rua?</h2>
-        <p class="section-sub">
-          Quando a chamada toca, quem reage mais rápido e lê melhor o card sai na frente — sem perder tempo olhando tela
-          ou entrando em furada.
-        </p>
-        <div class="grid-3">
-          <div class="card">
-            <h3>Agilidade na Leitura e no Clique</h3>
-            <p>
-              Avalia R$/km, valor total, embarque, destino e potencial de retorno na hora para você decidir rápido
-              e sair na frente dos outros motoristas.
+        <div class="steps-toolbar">
+          <div>
+            <h2>Como o Filtra Corrida escolhe as melhores corridas</h2>
+            <p class="section-sub" style="margin-bottom:0;">
+              Quatro quadros grandes mostrando o passo a passo: você define os valores, a corrida chega, o filtro
+              calcula sem conta de cabeça e a decisão sai direto na tela.
             </p>
           </div>
-          <div class="card">
-            <h3>Leitura em Segundo Plano e Alertas</h3>
-            <p>
-              Acompanha os cards na tela e notificação com agilidade para você não deixar passar corrida boa no meio do giro.
-            </p>
+          <button type="button" class="btn btn-ghost" id="btn-cycle-sim" style="padding:10px 16px; font-size:0.88rem;">
+            Alternar Exemplo de Corrida
+          </button>
+        </div>
+
+        <div class="steps-grid">
+          <!-- 1. Você define suas regras -->
+          <div class="step-card">
+            <div class="step-visual">
+              <div class="rules-3">
+                <div class="rule-box" id="box-km">
+                  <span class="rule-label">Meta R$/km</span>
+                  <div class="rule-val" id="type-km"></div>
+                </div>
+                <div class="rule-box" id="box-min">
+                  <span class="rule-label">Mín. R$</span>
+                  <div class="rule-val" id="type-min"></div>
+                </div>
+                <div class="rule-box" id="box-hr">
+                  <span class="rule-label">Ganho / Hora</span>
+                  <div class="rule-val" id="type-hr"></div>
+                </div>
+              </div>
+
+              <div class="split-bar">
+                <div class="split-title">
+                  <span>Corrida Curta vs. Corrida Longa</span>
+                  <span style="color:#c4b5fd;">Divisão ativa</span>
+                </div>
+                <div class="rules-3" style="margin-bottom:0;">
+                  <div class="rule-box" id="box-long-trigger">
+                    <span class="rule-label">Longa a partir</span>
+                    <div class="rule-val" id="type-long-trigger"></div>
+                  </div>
+                  <div class="rule-box" id="box-long-km">
+                    <span class="rule-label">Longa R$/km</span>
+                    <div class="rule-val" id="type-long-km"></div>
+                  </div>
+                  <div class="rule-box" id="box-long-hr">
+                    <span class="rule-label">Longa R$/h</span>
+                    <div class="rule-val" id="type-long-hr"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="step-header">
+                <h3>1. Você define suas regras</h3>
+                <span class="step-num">Etapa 01</span>
+              </div>
+              <p>
+                Digite o KM desejado, o valor mínimo, o ganho por hora e separe os critérios entre corrida curta e
+                corrida longa dentro do aplicativo.
+              </p>
+            </div>
           </div>
-          <div class="card">
-            <h3>Rota Rápida no Google Maps</h3>
-            <p>
-              Memoriza a rota da corrida e abre atalho direto no Google Maps para você conferir o trajeto em segundos.
-            </p>
+
+          <!-- 2. Chega uma corrida -->
+          <div class="step-card">
+            <div class="step-visual">
+              <div class="offer-card-preview">
+                <div class="offer-top">
+                  <span class="offer-pill" id="s2-type">CORRIDA CURTA</span>
+                  <span class="muted" id="s2-dist-time">6,2 km • ~13 min</span>
+                </div>
+                <div style="font-size:1.35rem; font-weight:800; color:#f8fafc; margin-bottom:10px;" id="s2-value">
+                  R$ 16,80
+                </div>
+                <div class="offer-stats">
+                  <div class="stat-box">
+                    <span>Valor no KM</span>
+                    <strong id="s2-km">R$ 2,71/km</strong>
+                  </div>
+                  <div class="stat-box">
+                    <span>Ganho / Hora</span>
+                    <strong id="s2-hr">R$ 77,50/h</strong>
+                  </div>
+                  <div class="stat-box">
+                    <span>Faixa</span>
+                    <strong id="s2-faixa">Curta</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="step-header">
+                <h3>2. Chega uma corrida</h3>
+                <span class="step-num">Etapa 02</span>
+              </div>
+              <p>
+                Assim que o card surge na tela, o Filtra Corrida lê o valor, a distância e o tempo estimado em
+                frações de segundo.
+              </p>
+            </div>
+          </div>
+
+          <!-- 3. O app analisa sem conta de cabeça -->
+          <div class="step-card violet-border">
+            <div class="step-visual">
+              <div class="check-row">
+                <span id="s3-check-km">R$/km da chamada: R$ 2,71/km</span>
+                <span class="ok-badge" id="s3-badge-km">✓ Bateu meta</span>
+              </div>
+              <div class="check-row">
+                <span id="s3-check-min">Valor mínimo da corrida: R$ 16,80</span>
+                <span class="ok-badge" id="s3-badge-min">✓ Acima do mín.</span>
+              </div>
+              <div class="check-row">
+                <span id="s3-check-hr">Ritmo por hora e faixa: R$ 77,50/h</span>
+                <span class="ok-badge" id="s3-badge-hr">✓ Compensa</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="step-header">
+                <h3>3. Analisa sem conta de cabeça</h3>
+                <span class="step-num">Etapa 03</span>
+              </div>
+              <p>
+                Sem fazer divisão ou conta mental no trânsito: o aplicativo cruza os números da chamada com a regra da
+                corrida curta ou longa.
+              </p>
+            </div>
+          </div>
+
+          <!-- 4. Decisão direta na tela com motorista -->
+          <div class="step-card emerald-border">
+            <div class="step-visual">
+              <div class="driver-decision-box">
+                <svg class="driver-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Motorista ao volante">
+                  <circle cx="60" cy="60" r="56" fill="#131d2b" stroke="#10b981" stroke-opacity="0.45" stroke-width="2" />
+                  <rect x="20" y="34" width="24" height="46" rx="8" fill="#1e293b" />
+                  <path d="M32 86C32 68 42 58 56 58C70 58 78 68 78 86" fill="#10b981" fill-opacity="0.22" stroke="#34d399" stroke-width="2.5" />
+                  <circle cx="56" cy="41" r="14" fill="#f1c27d" />
+                  <path d="M42 39C42 30 49 25 58 25C66 25 70 30 70 36C63 34 52 35 42 39Z" fill="#0f172a" />
+                  <path d="M64 68L84 62" stroke="#f1c27d" stroke-width="6" stroke-linecap="round" />
+                  <circle cx="88" cy="62" r="15" stroke="#94a3b8" stroke-width="5" />
+                  <circle cx="88" cy="62" r="4" fill="#64748b" />
+                </svg>
+
+                <div style="flex:1;">
+                  <div style="font-weight:800; font-size:0.98rem;" id="s4-driver-title">Corrida Boa • Compensa</div>
+                  <div class="muted" id="s4-driver-sub" style="font-size:0.84rem;">
+                    Decisão direta para você selecionar as melhores corridas.
+                  </div>
+                  <div class="verdict-banner verdict-good" id="verdict-banner">
+                    <span id="verdict-text">✓ CORRIDA BOA • COMPENSA</span>
+                    <span id="verdict-tag">APROVADA</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="step-header">
+                <h3>4. Decisão direta na tela</h3>
+                <span class="step-num">Etapa 04</span>
+              </div>
+              <p>
+                O aplicativo mostra de forma clara se a corrida compensa mais ou menos para você decidir rápido e manter
+                o foco na direção.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -467,19 +855,19 @@
       <div class="container">
         <h2>Faça um teste gratuito agora</h2>
         <p class="section-sub">
-          Baixe o aplicativo Android, instale no seu aparelho e teste por <strong>2 dias de uso ou 40 corridas aceitas</strong>.
+          Baixe o aplicativo Android, instale no seu aparelho e teste por <strong>2 dias de uso ou 40 corridas selecionadas</strong>.
         </p>
 
         <div class="free-box">
           <span class="badge" style="margin-bottom:10px;">ACESSO GRATUITO DE AVALIAÇÃO</span>
-          <h3>Baixar o aplicativo Clique Automatizado</h3>
+          <h3>Baixar o aplicativo Filtra Corrida</h3>
           <p class="muted" style="margin-top:6px;">
-            Ideal para você testar nas suas corridas reais, conferir a velocidade de resposta e ver como encaixa na sua rotina.
+            Ideal para você testar nas suas corridas reais, ajustar seus critérios de ganho e ver o filtro trabalhando na prática.
           </p>
           <ul>
-            <li><strong>Duração do teste gratuito:</strong> 2 dias de uso ou 40 corridas aceitas (o que ocorrer primeiro).</li>
-            <li><strong>Sem mensalidade:</strong> o plano de continuidade é compra única — comprou, é seu, não precisa pagar mais nada.</li>
-            <li><strong>Instalação direta via APK</strong> no Android, sem depender de loja.</li>
+            <li><strong>Duração do teste gratuito:</strong> 2 dias de uso ou 40 corridas selecionadas (o que ocorrer primeiro).</li>
+            <li><strong>Compatibilidade total:</strong> funciona em todas as plataformas de transporte por aplicativo.</li>
+            <li><strong>Sem mensalidade:</strong> o plano definitivo é compra única — comprou, é seu, não precisa pagar mais nada.</li>
           </ul>
 
           <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:22px;">
@@ -487,12 +875,12 @@
             <a class="btn btn-ghost" id="btn-suporte" href="#">Falar no WhatsApp</a>
           </div>
 
-          <h3 style="font-size:1rem; margin-bottom:10px;">Como instalar o APK no Android:</h3>
+          <h3 style="font-size:1rem; margin-bottom:10px;">Como instalar no Android:</h3>
           <ol>
-            <li>Clique em <strong>Baixar o Aplicativo</strong> para baixar o arquivo APK.</li>
+            <li>Clique em <strong>Baixar o Aplicativo</strong> para baixar o arquivo de instalação (APK).</li>
             <li>Abra o arquivo baixado pela barra de notificações ou pela pasta <strong>Downloads</strong>.</li>
             <li>Se o Android solicitar, toque em <strong>Configurações</strong> e ative <strong>Permitir desta fonte</strong>.</li>
-            <li>Conclua a instalação, abra o <strong>Clique Automatizado</strong> e libere as permissões solicitadas.</li>
+            <li>Conclua a instalação, abra o <strong>Filtra Corrida</strong> e libere as permissões solicitadas.</li>
           </ol>
         </div>
       </div>
@@ -504,7 +892,7 @@
         <h2>Comprou uma vez, o aplicativo é seu — sem pagar mais nada</h2>
         <p class="section-sub">
           Aqui não tem mensalidade, renovação automática nem cobrança recorrente. Testou por <strong>2 dias de uso ou
-          40 corridas aceitas</strong> e quer seguir rodando? Pague uma única vez, sem precisar pagar mais nada depois.
+          40 corridas selecionadas</strong> e quer seguir rodando? Pague uma única vez, sem precisar pagar mais nada depois.
           Licença vinculada ao <strong>e-mail</strong> e ao <strong>ID do aparelho</strong>:
         </p>
 
@@ -552,10 +940,17 @@
     <div class="container">
       <h3>Dúvidas Frequentes</h3>
       <p class="muted" style="margin-top:4px;">
-        Respostas rápidas sobre o período gratuito, pagamento único, instalação do APK e vínculo da licença.
+        Respostas rápidas sobre o período gratuito, compatibilidade, pagamento único e vínculo da licença.
       </p>
 
       <div class="faq-list">
+        <div class="faq-item">
+          <h4>Funciona em quais aplicativos de corrida?</h4>
+          <p>
+            O Filtra Corrida funciona em todas as plataformas de transporte por aplicativo no Android, aplicando seus
+            critérios de valor e região diretamente sobre os cards exibidos na tela.
+          </p>
+        </div>
         <div class="faq-item">
           <h4>É assinatura ou pagamento único?</h4>
           <p>
@@ -565,14 +960,8 @@
         <div class="faq-item">
           <h4>Como funciona o teste gratuito?</h4>
           <p>
-            Você baixa, instala no Android e utiliza livremente por 2 dias de uso ou até atingir 40 corridas aceitas —
+            Você baixa, instala no Android e utiliza livremente por 2 dias de uso ou até atingir 40 corridas selecionadas —
             o que ocorrer primeiro.
-          </p>
-        </div>
-        <div class="faq-item">
-          <h4>Preciso de computador para instalar o APK?</h4>
-          <p>
-            Não. O download e a instalação são feitos direto no próprio aparelho Android seguindo o passo a passo da página.
           </p>
         </div>
         <div class="faq-item">
@@ -590,11 +979,11 @@
         </summary>
         <div class="neutral-note-body">
           <p>
-            Ferramentas de leitura de tela, apoio à decisão ou automação de cliques em aplicativos de terceiros podem
-            estar sujeitas a regras, restrições ou políticas das próprias plataformas de mobilidade e do sistema Android.
+            Ferramentas de leitura de tela, filtragem de ofertas e apoio à seleção de corridas em aplicativos de terceiros
+            podem estar sujeitas a regras, restrições ou políticas das próprias plataformas de mobilidade e do sistema Android.
           </p>
           <p>
-            O <strong>Clique Automatizado</strong> é disponibilizado como ferramenta independente de apoio ao motorista.
+            O <strong>Filtra Corrida</strong> é disponibilizado como ferramenta independente de apoio ao motorista.
             Não nos responsabilizamos por bloqueios, suspensões de conta, perdas financeiras, infrações de trânsito,
             falhas externas ou qualquer uso indevido, abusivo ou em desacordo com regras de plataformas e legislações
             por parte de quem utiliza o aplicativo, cabendo exclusivamente ao usuário a responsabilidade pela forma como opera.
@@ -604,7 +993,7 @@
 
       <div class="footer-flex">
         <div>
-          <strong>Clique Automatizado</strong> — Ferramenta independente de apoio ao motorista de aplicativo.
+          <strong>Filtra Corrida</strong> — Ferramenta independente de apoio à seleção de corridas.
         </div>
         <div class="muted">
           Pagamento único • Sem assinatura • Licença vinculada a e-mail e ID do aparelho.
@@ -655,6 +1044,163 @@
     btnHeroDownload.href = APK_DOWNLOAD_URL;
     btnSuporte.href = WHATSAPP_URL;
     syncLinks();
+
+    const typingSteps = [
+      { id: "type-km", boxId: "box-km", text: "R$ 2,20" },
+      { id: "type-min", boxId: "box-min", text: "R$ 9,00" },
+      { id: "type-hr", boxId: "box-hr", text: "R$ 65,00" },
+      { id: "type-long-trigger", boxId: "box-long-trigger", text: "15,0 km" },
+      { id: "type-long-km", boxId: "box-long-km", text: "R$ 2,40" },
+      { id: "type-long-hr", boxId: "box-long-hr", text: "R$ 72,00" }
+    ];
+
+    const scenarios = [
+      {
+        s2Type: "CORRIDA CURTA",
+        s2DistTime: "6,2 km • ~13 min",
+        s2Value: "R$ 16,80",
+        s2Km: "R$ 2,71/km",
+        s2Hr: "R$ 77,50/h",
+        s2Faixa: "Curta",
+        cKm: "R$/km da chamada: R$ 2,71/km (meta R$ 2,20)",
+        bKm: "✓ Bateu meta",
+        okKm: true,
+        cMin: "Valor mínimo: R$ 16,80 (mín. R$ 9,00)",
+        bMin: "✓ Acima do mín.",
+        okMin: true,
+        cHr: "Ganho por hora: R$ 77,50/h (meta R$ 65,00)",
+        bHr: "✓ Compensa",
+        okHr: true,
+        dTitle: "Corrida Boa • Compensa",
+        dSub: "Regras de corrida curta atendidas sem conta de cabeça.",
+        verdict: "✓ CORRIDA BOA • COMPENSA",
+        tag: "APROVADA",
+        good: true
+      },
+      {
+        s2Type: "CORRIDA LONGA",
+        s2DistTime: "18,5 km • ~28 min",
+        s2Value: "R$ 46,50",
+        s2Km: "R$ 2,51/km",
+        s2Hr: "R$ 99,60/h",
+        s2Faixa: "Longa",
+        cKm: "R$/km da chamada: R$ 2,51/km (longa R$ 2,40)",
+        bKm: "✓ Bateu longa",
+        okKm: true,
+        cMin: "Valor total: R$ 46,50 (acima de 15,0 km)",
+        bMin: "✓ Faixa longa",
+        okMin: true,
+        cHr: "Ganho por hora: R$ 99,60/h (longa R$ 72,00)",
+        bHr: "✓ Compensa",
+        okHr: true,
+        dTitle: "Longa Que Compensa",
+        dSub: "Aprovada na regra de corrida longa configurada no app.",
+        verdict: "✓ CORRIDA BOA • COMPENSA",
+        tag: "LONGA OK",
+        good: true
+      },
+      {
+        s2Type: "CORRIDA CURTA",
+        s2DistTime: "9,4 km • ~26 min",
+        s2Value: "R$ 13,20",
+        s2Km: "R$ 1,40/km",
+        s2Hr: "R$ 30,40/h",
+        s2Faixa: "Curta",
+        cKm: "R$/km da chamada: R$ 1,40/km (meta R$ 2,20)",
+        bKm: "✕ Abaixo do KM",
+        okKm: false,
+        cMin: "Valor da chamada: R$ 13,20",
+        bMin: "✓ Acima do mín.",
+        okMin: true,
+        cHr: "Ganho por hora: R$ 30,40/h (meta R$ 65,00)",
+        bHr: "✕ Ritmo baixo",
+        okHr: false,
+        dTitle: "Não Compensa Agora",
+        dSub: "Ficou abaixo da sua meta de KM e ganho por hora.",
+        verdict: "✕ NÃO COMPENSA • FORA DA META",
+        tag: "DESCARTADA",
+        good: false
+      }
+    ];
+
+    const btnCycleSim = document.getElementById("btn-cycle-sim");
+    const verdictBanner = document.getElementById("verdict-banner");
+
+    let scenarioIdx = 0;
+    let isTyping = false;
+
+    function sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    function applyScenario(idx) {
+      const s = scenarios[idx % scenarios.length];
+      document.getElementById("s2-type").textContent = s.s2Type;
+      document.getElementById("s2-dist-time").textContent = s.s2DistTime;
+      document.getElementById("s2-value").textContent = s.s2Value;
+      document.getElementById("s2-km").textContent = s.s2Km;
+      document.getElementById("s2-hr").textContent = s.s2Hr;
+      document.getElementById("s2-faixa").textContent = s.s2Faixa;
+
+      document.getElementById("s3-check-km").textContent = s.cKm;
+      const bKm = document.getElementById("s3-badge-km");
+      bKm.textContent = s.bKm;
+      bKm.className = s.okKm ? "ok-badge" : "bad-badge";
+
+      document.getElementById("s3-check-min").textContent = s.cMin;
+      const bMin = document.getElementById("s3-badge-min");
+      bMin.textContent = s.bMin;
+      bMin.className = s.okMin ? "ok-badge" : "bad-badge";
+
+      document.getElementById("s3-check-hr").textContent = s.cHr;
+      const bHr = document.getElementById("s3-badge-hr");
+      bHr.textContent = s.bHr;
+      bHr.className = s.okHr ? "ok-badge" : "bad-badge";
+
+      document.getElementById("s4-driver-title").textContent = s.dTitle;
+      document.getElementById("s4-driver-sub").textContent = s.dSub;
+      document.getElementById("verdict-text").textContent = s.verdict;
+      document.getElementById("verdict-tag").textContent = s.tag;
+      verdictBanner.className = "verdict-banner " + (s.good ? "verdict-good" : "verdict-skip");
+    }
+
+    async function runTypingAnimation() {
+      if (isTyping) return;
+      isTyping = true;
+
+      for (const step of typingSteps) {
+        const el = document.getElementById(step.id);
+        const box = document.getElementById(step.boxId);
+        el.textContent = "";
+        box.classList.add("typing");
+
+        for (let i = 1; i <= step.text.length; i++) {
+          el.innerHTML = step.text.slice(0, i) + '<span class="caret"></span>';
+          await sleep(65);
+        }
+
+        el.textContent = step.text;
+        box.classList.remove("typing");
+        await sleep(160);
+      }
+
+      applyScenario(0);
+      isTyping = false;
+
+      setInterval(() => {
+        if (!isTyping) {
+          scenarioIdx = (scenarioIdx + 1) % scenarios.length;
+          applyScenario(scenarioIdx);
+        }
+      }, 3600);
+    }
+
+    btnCycleSim.addEventListener("click", () => {
+      scenarioIdx = (scenarioIdx + 1) % scenarios.length;
+      applyScenario(scenarioIdx);
+    });
+
+    runTypingAnimation();
   </script>
 </body>
 </html>
