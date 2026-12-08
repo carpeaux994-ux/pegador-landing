@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEGADOR v3.2 — Copiloto de Corridas e Inteligência para Motoristas</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1a2334;
+      --text: #f3f6fb;
+      --muted: #9fb0c7;
+      --accent: #10b981;
+      --accent-2: #3b82f6;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(11, 15, 23, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 20;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #062117;
+    }
+
+    .btn-secondary {
+      background: var(--accent-2);
+      color: #ffffff;
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .hero {
+      padding: 56px 0 40px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4.5vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 740px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .trial-note {
+      font-size: 0.92rem;
+      color: #fcd34d;
+    }
+
+    section {
+      padding: 44px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 24px;
+      max-width: 720px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .price-box {
+      background: linear-gradient(145deg, #131c2c, #0f1622);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .price-highlight {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #34d399;
+      margin: 10px 0 4px;
+    }
+
+    .price-installment {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 10px 0 4px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .field-group {
+      margin: 18px 0;
+      max-width: 520px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    ol {
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    ol li {
+      margin-bottom: 10px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">PEG<span>ADOR</span> <span style="font-size:0.8rem; color:#9fb0c7;">v3.2</span></a>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn btn-ghost" href="#instalar">Baixar APK</a>
+        <a class="btn btn-primary" href="#planos">Liberar Licença</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top:none;">
+      <div class="container">
+        <span class="badge">Copiloto Android • Uber, 99, Urbano Norte e SIM Passageiro</span>
+        <h1>Escolha corridas que pagam bem o KM, têm bom valor e não te deixam parado na volta.</h1>
+        <p class="lead">
+          O PEGADOR v3.2 lê os cards na tela, avalia valor por KM, valor total, embarque, destino e potencial de retorno,
+          memoriza a rota com atalho para o Google Maps e permite captura de tela com salvamento opcional na galeria.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" id="btn-hero-apk" href="#instalar">Baixar APK para Teste Grátis</a>
+          <a class="btn btn-ghost" href="#planos">Ver Opções de Licença</a>
+        </div>
+        <p class="trial-note">
+          Teste gratuito de <strong>2 dias de uso ou 40 corridas aceitas</strong> (o que ocorrer primeiro).
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>O que o aplicativo faz na sua rotina</h2>
+        <p class="section-sub">
+          Projetado para reduzir a necessidade de ficar olhando para a tela enquanto dirige e organizar seus dados de corrida.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Filtro de Lucro e Rota</h3>
+            <p>
+              Avalia o valor por KM e o valor total da corrida, evitando regiões indesejadas no embarque ou no destino e
+              sinalizando áreas com maior chance de chamada de retorno.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Rota Memorizada no Google Maps</h3>
+            <p>
+              Registra origem e destino da corrida e gera link direto para abrir e conferir o trajeto no Google Maps.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Prints com Galeria Opcional</h3>
+            <p>
+              Captura os cards exibidos para conferência e permite ativar ou desativar o salvamento automático na galeria
+              do aparelho.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="planos">
+      <div class="container">
+        <h2>Licença Permanente Vinculada ao Aparelho</h2>
+        <p class="section-sub">
+          Após o período de avaliação (2 dias ou 40 corridas aceitas), libere o acesso contínuo no seu dispositivo
+          (<code>ANDROID_ID</code>). Informe o ID do aparelho abaixo se quiser anexá-lo ao link de pagamento:
+        </p>
+
+        <div class="field-group">
+          <label for="android-id-input">ANDROID_ID do aparelho (opcional para vincular no checkout)</label>
+          <input id="android-id-input" type="text" placeholder="Ex.: a1b2c3d4e5f60718" />
+        </div>
+
+        <div class="grid-2">
+          <div class="price-box">
+            <span class="muted">PAGAMENTO À VISTA</span>
+            <h3>Pix à Vista</h3>
+            <div class="price-highlight">R$ 399,00</div>
+            <p class="muted">Pagamento único, liberação após confirmação e foco em caixa imediato.</p>
+            <div style="margin-top: 20px;">
+              <a class="btn btn-primary" id="btn-pix" href="#">Comprar no Pix — R$ 399,00</a>
+            </div>
+          </div>
+
+          <div class="price-box" style="border-color: rgba(59, 130, 246, 0.4);">
+            <span class="muted">PARCELAMENTO NO CARTÃO</span>
+            <h3>12x no Cartão</h3>
+            <div class="price-installment">12x de R$ 39,90</div>
+            <p class="muted">Total de R$ 478,80 em 12 parcelas para diluir o investimento no dia a dia.</p>
+            <div style="margin-top: 20px;">
+              <a class="btn btn-secondary" id="btn-card" href="#">Parcelar em 12x de R$ 39,90</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="instalar">
+      <div class="container">
+        <h2>Como baixar e instalar o APK no Android</h2>
+        <p class="section-sub">
+          Como a distribuição é feita diretamente via arquivo APK, siga estes passos rápidos na primeira instalação:
+        </p>
+        <div class="card">
+          <ol>
+            <li>Baixe o arquivo de instalação clicando no botão de download do APK abaixo.</li>
+            <li>Abra o arquivo baixado pela barra de notificações ou pela pasta <strong>Downloads</strong>.</li>
+            <li>Se o Android pedir permissão, toque em <strong>Configurações</strong> e ative <strong>Permitir desta fonte</strong> (instalar apps desconhecidos).</li>
+            <li>Conclua a instalação, abra o PEGADOR e conceda as permissões necessárias de leitura/sobreposição/notificação.</li>
+          </ol>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:16px;">
+            <a class="btn btn-primary" id="btn-download-apk" href="#">Baixar APK v3.2</a>
+            <a class="btn btn-ghost" id="btn-suporte" href="#">Suporte no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-flex">
+      <div>
+        <strong>PEGADOR</strong> — Ferramenta independente de apoio ao motorista de aplicativo.
+      </div>
+      <div class="muted">
+        Licença vinculada ao <code>ANDROID_ID</code> do dispositivo. Uso responsável conforme as regras de trânsito e das plataformas.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Link direto da release v3.2 já configurado
+    const APK_DOWNLOAD_URL = "https://github.com/carpeaux994-ux/pegador-releases/releases/download/v3.2/app-release.apk";
+
+    // Substitua estes dois links pelos seus checkouts reais (Pix R$ 399,00 e Cartão 12x de R$ 39,90)
+    const CHECKOUT_PIX_URL = "https://exemplo.com/checkout-pix-399";
+    const CHECKOUT_CARD_URL = "https://exemplo.com/checkout-cartao-12x-3990";
+    const WHATSAPP_URL = "https://wa.me/5566999999999";
+
+    const androidIdInput = document.getElementById("android-id-input");
+    const btnPix = document.getElementById("btn-pix");
+    const btnCard = document.getElementById("btn-card");
+    const btnDownloadApk = document.getElementById("btn-download-apk");
+    const btnHeroApk = document.getElementById("btn-hero-apk");
+    const btnSuporte = document.getElementById("btn-suporte");
+
+    function buildCheckoutUrl(baseUrl) {
+      const id = androidIdInput.value.trim();
+      if (!id) return baseUrl;
+      const sep = baseUrl.includes("?") ? "&" : "?";
+      return `${baseUrl}${sep}external_reference=${encodeURIComponent(id)}`;
+    }
+
+    function syncLinks() {
+      btnPix.href = buildCheckoutUrl(CHECKOUT_PIX_URL);
+      btnCard.href = buildCheckoutUrl(CHECKOUT_CARD_URL);
+    }
+
+    androidIdInput.addEventListener("input", syncLinks);
+    btnDownloadApk.href = APK_DOWNLOAD_URL;
+    btnHeroApk.href = APK_DOWNLOAD_URL;
+    btnSuporte.href = WHATSAPP_URL;
+    syncLinks();
+  </script>
+</body>
+</html>
