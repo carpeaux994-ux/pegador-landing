@@ -585,7 +585,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 16px;
+      padding: 14px 18px;
       margin: 16px 0 24px;
     }
 
@@ -596,9 +596,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      color: var(--muted);
-      font-size: 0.88rem;
-      font-weight: 600;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 700;
     }
 
     details.neutral-note > summary::-webkit-details-marker {
@@ -609,6 +609,7 @@
       display: inline-block;
       transition: transform 0.2s ease;
       font-size: 0.82rem;
+      color: var(--muted);
     }
 
     details.neutral-note[open] .arrow-icon {
@@ -616,15 +617,15 @@
     }
 
     .neutral-note-body {
-      margin-top: 10px;
-      padding-top: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
       color: var(--muted);
       font-size: 0.85rem;
     }
 
     .neutral-note-body p {
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .neutral-note-body p:last-child {
@@ -977,21 +978,38 @@
         </div>
       </div>
 
-      <details class="neutral-note">
+      <details class="neutral-note" open>
         <summary>
-          <span>Condições de uso e aviso de responsabilidade</span>
+          <span>Termos resumidos, limitações e isenção de responsabilidade</span>
           <span class="arrow-icon">▼</span>
         </summary>
         <div class="neutral-note-body">
           <p>
-            Ferramentas de leitura de tela, filtragem de ofertas e apoio à seleção de corridas em aplicativos de terceiros
-            podem estar sujeitas a regras, restrições ou políticas das próprias plataformas de mobilidade e do sistema Android.
+            <strong>1. Ferramenta independente:</strong> O <strong>Filtra Corrida</strong> é um utilitário independente de
+            apoio à leitura de tela, filtragem de ofertas e conferência de regras configuradas pelo próprio usuário.
+            Não possui vínculo societário, patrocínio, parceria ou aprovação oficial de plataformas de mobilidade,
+            fabricantes de smartphones ou sistemas operacionais.
           </p>
           <p>
-            O <strong>Filtra Corrida</strong> é disponibilizado como ferramenta independente de apoio ao motorista.
-            Não nos responsabilizamos por bloqueios, suspensões de conta, perdas financeiras, infrações de trânsito,
-            falhas externas ou qualquer uso indevido, abusivo ou em desacordo com regras de plataformas e legislações
-            por parte de quem utiliza o aplicativo, cabendo exclusivamente ao usuário a responsabilidade pela forma como opera.
+            <strong>2. Sem garantia de ganho ou desempenho:</strong> Os cálculos exibidos pelo aplicativo baseiam-se nos
+            parâmetros configurados pelo usuário e nas informações visíveis na tela no momento da oferta. O aplicativo não
+            garante volume de corridas, aprovação de ofertas, rentabilidade mínima, ganho por hora ou resultado financeiro.
+          </p>
+          <p>
+            <strong>3. Alterações de terceiros, Android e atualizações:</strong> Aplicativos de terceiros e versões do
+            Android alteram interfaces, permissões, serviços em segundo plano e regras de uso com frequência. Eventuais
+            incompatibilidades, falhas externas, quedas de rede ou mudanças de terceiros podem afetar o funcionamento, e
+            atualizações ou adaptações futuras ocorrem a critério do desenvolvedor, sem garantia de manutenção perpétua.
+          </p>
+          <p>
+            <strong>4. Responsabilidade exclusiva do usuário:</strong> Cada motorista decide livremente quais corridas
+            aceitar ou recusar e responde integralmente por sua direção, respeito às leis de trânsito, observância das
+            regras e termos de cada plataforma utilizada, bem como por eventuais suspensões, bloqueios de conta, multas,
+            perdas financeiras ou uso indevido da ferramenta.
+          </p>
+          <p>
+            <strong>5. Licença e contato:</strong> E-mail e identificador do aparelho são usados exclusivamente para
+            registro e validação da licença. Para suporte ou dúvidas, utilize o canal de atendimento informado nesta página.
           </p>
         </div>
       </details>
