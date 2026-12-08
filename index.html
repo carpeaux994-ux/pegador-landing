@@ -506,6 +506,29 @@
       margin-bottom: 8px;
     }
 
+    .installment-list {
+      margin: 12px 0 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: grid;
+      gap: 6px;
+      font-size: 0.86rem;
+    }
+
+    .installment-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      color: #e2e8f0;
+    }
+
+    .installment-item span.muted {
+      font-size: 0.8rem;
+    }
+
     .muted {
       color: var(--muted);
       font-size: 0.9rem;
@@ -932,11 +955,36 @@
             <span class="muted">PAGAMENTO ÚNICO • PARCELAMENTO LIVRE</span>
             <h3>Cartão de Crédito</h3>
             <div class="price-card-value">R$ 389,90</div>
-            <div class="price-sub-note">Parcele em quantas vezes quiser</div>
+            <div class="price-sub-note">Parcele em quantas vezes quiser (com juros)</div>
             <p class="muted">
-              Você escolhe o número de parcelas direto no checkout (juros do parcelamento por conta do comprador). Compra única, sem assinatura mensal.
+              Valor base de <strong>R$ 389,90</strong> com parcelamento livre direto no checkout — você escolhe o número de
+              parcelas (ex.: 2x, 3x, 5x ou até 10x com juros por conta do comprador):
             </p>
-            <div style="margin-top: 20px;">
+
+            <div class="installment-list">
+              <div class="installment-item">
+                <strong>2x com juros</strong>
+                <span class="muted">~R$ 200,70/mês</span>
+              </div>
+              <div class="installment-item">
+                <strong>3x com juros</strong>
+                <span class="muted">~R$ 136,40/mês</span>
+              </div>
+              <div class="installment-item">
+                <strong>5x com juros</strong>
+                <span class="muted">~R$ 85,00/mês</span>
+              </div>
+              <div class="installment-item">
+                <strong>10x com juros</strong>
+                <span class="muted">~R$ 46,60/mês</span>
+              </div>
+            </div>
+
+            <p class="muted" style="font-size:0.8rem;">
+              *Valores estimados de parcela sobre R$ 389,90 com juros do emissor/checkout; a parcela exata é exibida antes de confirmar.
+            </p>
+
+            <div style="margin-top: 18px;">
               <a class="btn btn-cyan" id="btn-card" href="#">Pagar no Cartão — R$ 389,90</a>
             </div>
           </div>
@@ -964,7 +1012,7 @@
           <h4>É assinatura ou pagamento único?</h4>
           <p>
             É pagamento único — não é assinatura. Você pode pagar R$ 299,90 à vista no Pix ou R$ 389,90 no cartão,
-            parcelando em quantas vezes quiser no checkout, sem cobrar nada depois.
+            escolhendo quantas parcelas quiser (por exemplo, em até 10x com juros), sem cobrar nada depois.
           </p>
         </div>
         <div class="faq-item">
