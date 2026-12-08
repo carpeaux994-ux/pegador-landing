@@ -181,7 +181,6 @@
       max-width: 750px;
     }
 
-    /* Grade 2x2 com 4 etapas amplas */
     .steps-toolbar {
       display: flex;
       align-items: center;
@@ -492,8 +491,8 @@
       margin: 10px 0 4px;
     }
 
-    .price-card-value {
-      font-size: 2rem;
+    .price-installment {
+      font-size: 1.55rem;
       font-weight: 800;
       color: #c4b5fd;
       margin: 10px 0 4px;
@@ -504,29 +503,6 @@
       font-weight: 700;
       color: #e2e8f0;
       margin-bottom: 8px;
-    }
-
-    .installment-list {
-      margin: 12px 0 14px;
-      padding: 12px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      display: grid;
-      gap: 6px;
-      font-size: 0.86rem;
-    }
-
-    .installment-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      color: #e2e8f0;
-    }
-
-    .installment-item span.muted {
-      font-size: 0.8rem;
     }
 
     .muted {
@@ -717,7 +693,6 @@
         </div>
 
         <div class="steps-grid">
-          <!-- 1. Você define suas regras -->
           <div class="step-card">
             <div class="step-visual">
               <div class="rules-3">
@@ -769,7 +744,6 @@
             </div>
           </div>
 
-          <!-- 2. Chega uma corrida -->
           <div class="step-card">
             <div class="step-visual">
               <div class="offer-card-preview">
@@ -809,7 +783,6 @@
             </div>
           </div>
 
-          <!-- 3. O app analisa sem conta de cabeça -->
           <div class="step-card violet-border">
             <div class="step-visual">
               <div class="check-row">
@@ -838,7 +811,6 @@
             </div>
           </div>
 
-          <!-- 4. Decisão direta na tela com motorista -->
           <div class="step-card emerald-border">
             <div class="step-visual">
               <div class="driver-decision-box">
@@ -939,12 +911,12 @@
 
         <div class="grid-2">
           <div class="price-box featured">
-            <span class="muted">PAGAMENTO ÚNICO À VISTA • ECONOMIZE R$ 90</span>
+            <span class="muted">PAGAMENTO ÚNICO À VISTA</span>
             <h3>Pix à Vista</h3>
             <div class="price-highlight">R$ 299,90</div>
-            <div class="price-sub-note">Desconto imediato à vista</div>
+            <div class="price-sub-note">Pagamento único • Sem assinatura</div>
             <p class="muted">
-              Comprou, o aplicativo é seu — sem assinatura e sem pagar mais nada depois. Vinculado ao seu e-mail e ID do aparelho.
+              Comprou, o aplicativo é seu — sem mensalidade e sem pagar mais nada depois. Vinculado ao seu e-mail e ID do aparelho.
             </p>
             <div style="margin-top: 20px;">
               <a class="btn btn-emerald" id="btn-pix" href="#">Garantir no Pix — R$ 299,90</a>
@@ -952,40 +924,16 @@
           </div>
 
           <div class="price-box card-option">
-            <span class="muted">PAGAMENTO ÚNICO • PARCELAMENTO LIVRE</span>
-            <h3>Cartão de Crédito</h3>
-            <div class="price-card-value">R$ 389,90</div>
-            <div class="price-sub-note">Parcele em quantas vezes quiser (com juros)</div>
+            <span class="muted">PAGAMENTO ÚNICO • SEM JUROS NO CARTÃO</span>
+            <h3>5x de R$ 69,90 sem juros</h3>
+            <div class="price-installment">5x de R$ 69,90</div>
+            <div class="price-sub-note">Total de R$ 349,50 sem juros parcelado</div>
             <p class="muted">
-              Valor base de <strong>R$ 389,90</strong> com parcelamento livre direto no checkout — você escolhe o número de
-              parcelas (ex.: 2x, 3x, 5x ou até 10x com juros por conta do comprador):
+              Total de <strong>R$ 349,50</strong> em <strong>5x de R$ 69,90 sem juros</strong> (compra única, não é assinatura mensal).
+              Comprou, é seu e não precisa pagar mais nada depois.
             </p>
-
-            <div class="installment-list">
-              <div class="installment-item">
-                <strong>2x com juros</strong>
-                <span class="muted">~R$ 200,70/mês</span>
-              </div>
-              <div class="installment-item">
-                <strong>3x com juros</strong>
-                <span class="muted">~R$ 136,40/mês</span>
-              </div>
-              <div class="installment-item">
-                <strong>5x com juros</strong>
-                <span class="muted">~R$ 85,00/mês</span>
-              </div>
-              <div class="installment-item">
-                <strong>10x com juros</strong>
-                <span class="muted">~R$ 46,60/mês</span>
-              </div>
-            </div>
-
-            <p class="muted" style="font-size:0.8rem;">
-              *Valores estimados de parcela sobre R$ 389,90 com juros do emissor/checkout; a parcela exata é exibida antes de confirmar.
-            </p>
-
-            <div style="margin-top: 18px;">
-              <a class="btn btn-cyan" id="btn-card" href="#">Pagar no Cartão — R$ 389,90</a>
+            <div style="margin-top: 20px;">
+              <a class="btn btn-cyan" id="btn-card" href="#">Parcelar em 5x de R$ 69,90</a>
             </div>
           </div>
         </div>
@@ -1011,8 +959,8 @@
         <div class="faq-item">
           <h4>É assinatura ou pagamento único?</h4>
           <p>
-            É pagamento único — não é assinatura. Você pode pagar R$ 299,90 à vista no Pix ou R$ 389,90 no cartão,
-            escolhendo quantas parcelas quiser (por exemplo, em até 10x com juros), sem cobrar nada depois.
+            É pagamento único — não é assinatura. Você pode pagar R$ 299,90 à vista no Pix ou 5x de R$ 69,90 sem juros
+            no cartão (total de R$ 349,50), sem cobrar nada depois.
           </p>
         </div>
         <div class="faq-item">
@@ -1063,7 +1011,7 @@
   <script>
     const APK_DOWNLOAD_URL = "https://github.com/carpeaux994-ux/pegador-releases/releases/download/v3.2/app-release.apk";
     const CHECKOUT_PIX_URL = "https://mpago.la/33mPqiC";
-    const CHECKOUT_CARD_URL = "https://mpago.li/1FRQZzC";
+    const CHECKOUT_CARD_URL = "https://mpago.li/2NkCPGK";
     const WHATSAPP_URL = "https://wa.me/5566999999999";
 
     const emailInput = document.getElementById("license-email-input");
