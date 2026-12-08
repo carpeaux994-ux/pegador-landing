@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PEGADOR v3.2 — Velocidade no Clique e na Decisão para Motoristas</title>
+  <title>Clique Automatizado — Teste Grátis para Motoristas de Aplicativo</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -56,7 +56,7 @@
     .brand {
       font-size: 1.25rem;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       color: var(--text);
       text-decoration: none;
     }
@@ -70,7 +70,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 14px 20px;
+      padding: 14px 22px;
       border-radius: 10px;
       font-weight: 700;
       font-size: 0.98rem;
@@ -102,7 +102,7 @@
     }
 
     .hero {
-      padding: 56px 0 40px;
+      padding: 56px 0 42px;
     }
 
     .badge {
@@ -127,7 +127,7 @@
     .lead {
       color: var(--muted);
       font-size: 1.08rem;
-      max-width: 740px;
+      max-width: 750px;
       margin-bottom: 28px;
     }
 
@@ -138,13 +138,22 @@
       margin-bottom: 18px;
     }
 
-    .trial-note {
-      font-size: 0.92rem;
-      color: #fcd34d;
+    .trial-banner {
+      background: rgba(16, 185, 129, 0.09);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      padding: 14px 18px;
+      max-width: 750px;
+      font-size: 0.96rem;
+      color: #d1fae5;
+    }
+
+    .trial-banner strong {
+      color: #34d399;
     }
 
     section {
-      padding: 44px 0;
+      padding: 46px 0;
       border-top: 1px solid var(--border);
     }
 
@@ -157,7 +166,7 @@
     .section-sub {
       color: var(--muted);
       margin-bottom: 24px;
-      max-width: 720px;
+      max-width: 740px;
     }
 
     .grid-3 {
@@ -189,11 +198,32 @@
       font-size: 0.95rem;
     }
 
-    .price-box {
-      background: linear-gradient(145deg, #131c2c, #0f1622);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+    .free-box {
+      background: linear-gradient(145deg, #10241e, #121b29);
+      border: 1px solid rgba(16, 185, 129, 0.45);
       border-radius: 16px;
       padding: 28px;
+    }
+
+    .free-box ul {
+      margin: 14px 0 22px;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .free-box ul li {
+      margin-bottom: 8px;
+    }
+
+    .price-box {
+      background: linear-gradient(145deg, #131c2c, #0f1622);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .price-box.featured {
+      border-color: rgba(16, 185, 129, 0.4);
     }
 
     .price-highlight {
@@ -248,9 +278,84 @@
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 28px 0;
+      padding: 40px 0 32px;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .faq-item h4 {
+      color: var(--text);
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+    }
+
+    .faq-item p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    details.restriction-box {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 18px 0 24px;
+    }
+
+    details.restriction-box > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      color: #fcd34d;
+      font-size: 0.95rem;
+    }
+
+    details.restriction-box > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .arrow-icon {
+      display: inline-block;
+      transition: transform 0.2s ease;
+      font-size: 0.9rem;
+    }
+
+    details.restriction-box[open] .arrow-icon {
+      transform: rotate(180deg);
+    }
+
+    .restriction-content {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(245, 158, 11, 0.2);
+      color: #e2e8f0;
+      font-size: 0.89rem;
+    }
+
+    .restriction-content p {
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+
+    .restriction-content p:last-child {
+      margin-bottom: 0;
     }
 
     .footer-flex {
@@ -258,16 +363,19 @@
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
     }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="#">PEG<span>ADOR</span> <span style="font-size:0.8rem; color:#9fb0c7;">v3.2</span></a>
+      <a class="brand" href="#">Clique <span>Automatizado</span></a>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <a class="btn btn-ghost" href="#instalar">Baixar APK</a>
-        <a class="btn btn-primary" href="#planos">Sair na Frente</a>
+        <a class="btn btn-ghost" href="#oferta">Ver Oferta</a>
+        <a class="btn btn-primary" href="#teste-gratis">Teste Grátis</a>
       </div>
     </div>
   </header>
@@ -275,82 +383,120 @@
   <main>
     <section class="hero" style="border-top:none;">
       <div class="container">
-        <span class="badge">Velocidade no Clique • Uber, 99, Urbano Norte e SIM Passageiro</span>
-        <h1>Na rua, velocidade é tudo: saia na frente antes que a boa suma da tela.</h1>
+        <span class="badge">Teste Gratuito • Uber, 99, Urbano Norte e SIM Passageiro</span>
+        <h1>Teste grátis na prática: na rua, velocidade no clique é o que coloca você na frente.</h1>
         <p class="lead">
-          Enquanto outros motoristas perdem segundos decifrando card, valor por KM, embarque e destino, o PEGADOR v3.2
-          lê a tela na hora, avalia o que importa e te ajuda a reagir rápido — com memória de rota para o Google Maps
-          e prints com salvamento opcional na galeria.
+          Baixe o aplicativo <strong>Clique Automatizado</strong>, use gratuitamente no seu dia a dia e sinta a diferença
+          de ler a chamada na hora, avaliar valor por KM, embarque, destino e retorno sem perder segundos —
+          com rota memorizada no Google Maps e prints com salvamento opcional na galeria.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" id="btn-hero-apk" href="#instalar">Baixar APK e Acelerar</a>
-          <a class="btn btn-ghost" href="#planos">Garantir Licença</a>
+          <a class="btn btn-primary" id="btn-hero-download" href="#teste-gratis">Baixar o Aplicativo Grátis</a>
+          <a class="btn btn-ghost" href="#como-funciona">Como Funciona</a>
         </div>
-        <p class="trial-note">
-          Teste livre de <strong>2 dias de uso ou 40 corridas aceitas</strong> (o que chegar primeiro).
-        </p>
+        <div class="trial-banner">
+          <strong>Teste gratuito de verdade:</strong> aproveite por <strong>2 dias de uso ou 40 corridas aceitas</strong>
+          (o que acontecer primeiro) antes de decidir pela licença.
+        </div>
       </div>
     </section>
 
-    <section>
+    <section id="como-funciona">
       <div class="container">
-        <h2>Cada segundo conta quando a chamada pipoca</h2>
+        <h2>Por que testar o Clique Automatizado na rua?</h2>
         <p class="section-sub">
-          Quem demora para ler ou clica no escuro perde corrida boa ou engole trecho ruim. O app foi feito para dar agilidade real.
+          Quando a chamada toca, quem reage mais rápido e lê melhor o card sai na frente — sem ficar travado olhando tela
+          ou entrando em furada.
         </p>
         <div class="grid-3">
           <div class="card">
-            <h3>Leitura Rápida e Filtro Sem Enrolação</h3>
+            <h3>Agilidade na Leitura e no Clique</h3>
             <p>
-              Bate o olho nos critérios de R$/km, valor total, embarque, destino e retorno para você decidir rápido
-              e sair na frente sem ficar travado na tela.
+              Avalia R$/km, valor total, embarque, destino e potencial de retorno para você agir rápido e sair na frente
+              dos outros motoristas.
             </p>
           </div>
           <div class="card">
-            <h3>Rota na Mão no Google Maps</h3>
+            <h3>Rota Rápida no Google Maps</h3>
             <p>
-              Memoriza a rota da corrida e abre atalho direto no Google Maps para você conferir o caminho em segundos.
+              Memoriza a rota da corrida e gera link direto para abrir o trajeto no Google Maps em segundos.
             </p>
           </div>
           <div class="card">
-            <h3>Prints Rápidos com Galeria Opcional</h3>
+            <h3>Prints com Galeria Opcional</h3>
             <p>
-              Registra os cards na hora para conferência posterior, deixando você escolher se quer salvar ou não na galeria.
+              Captura os cards para conferência e deixa você escolher se quer salvar ou não na galeria do celular.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="planos">
+    <section id="teste-gratis">
       <div class="container">
-        <h2>Não fique para trás quando o teste acabar</h2>
+        <h2>Faça um teste gratuito agora</h2>
         <p class="section-sub">
-          Após os <strong>2 dias de uso ou 40 corridas aceitas</strong>, ative sua licença permanente vinculada ao
-          <code>ANDROID_ID</code> do aparelho. Se quiser, cole o ID abaixo antes de ir para o pagamento:
+          Baixe o aplicativo Android, instale no seu aparelho e teste por <strong>2 dias de uso ou 40 corridas aceitas</strong>.
+        </p>
+
+        <div class="free-box">
+          <span class="badge" style="margin-bottom:10px;">ACESSO GRATUITO DE AVALIAÇÃO</span>
+          <h3>Baixar o aplicativo Clique Automatizado</h3>
+          <p class="muted" style="margin-top:6px;">
+            Ideal para você testar nas suas corridas reais, conferir a velocidade de leitura e ver como encaixa na sua rotina.
+          </p>
+          <ul>
+            <li><strong>Duração do teste gratuito:</strong> 2 dias de uso ou 40 corridas aceitas (o que ocorrer primeiro).</li>
+            <li><strong>Instalação direta via APK</strong> no Android, sem depender de loja.</li>
+            <li><strong>Você só avalia a oferta lá embaixo</strong> depois de testar o aplicativo na rua.</li>
+          </ul>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:22px;">
+            <a class="btn btn-primary" id="btn-baixar-app" href="#">Baixar o Aplicativo</a>
+            <a class="btn btn-ghost" id="btn-suporte" href="#">Falar no WhatsApp</a>
+          </div>
+
+          <h3 style="font-size:1rem; margin-bottom:10px;">Como instalar o APK no Android:</h3>
+          <ol>
+            <li>Clique em <strong>Baixar o Aplicativo</strong> para baixar o arquivo APK.</li>
+            <li>Abra o arquivo baixado pela barra de notificações ou pela pasta <strong>Downloads</strong>.</li>
+            <li>Se o Android solicitar, toque em <strong>Configurações</strong> e ative <strong>Permitir desta fonte</strong>.</li>
+            <li>Conclua a instalação, abra o <strong>Clique Automatizado</strong> e libere as permissões solicitadas.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="oferta">
+      <div class="container">
+        <h2>Oferta para continuar após o teste gratuito</h2>
+        <p class="section-sub">
+          Gostou do desempenho e quer manter o <strong>Clique Automatizado</strong> ativo após os
+          <strong>2 dias de uso ou 40 corridas aceitas</strong>? Escolha sua condição abaixo e, se quiser, já informe o
+          <code>ANDROID_ID</code> do aparelho para vincular a licença:
         </p>
 
         <div class="field-group">
-          <label for="android-id-input">ANDROID_ID do aparelho (opcional para vincular no checkout)</label>
+          <label for="android-id-input">ANDROID_ID do aparelho (opcional para anexar ao checkout)</label>
           <input id="android-id-input" type="text" placeholder="Ex.: a1b2c3d4e5f60718" />
         </div>
 
         <div class="grid-2">
-          <div class="price-box">
-            <span class="muted">PAGAMENTO À VISTA</span>
+          <div class="price-box featured">
+            <span class="muted">OFERTA À VISTA</span>
             <h3>Pix à Vista</h3>
             <div class="price-highlight">R$ 399,00</div>
-            <p class="muted">Pagamento único, direto ao ponto, para liberar sua licença sem esperar mês virar.</p>
+            <p class="muted">Pagamento único, direto ao ponto, para liberar sua licença permanente.</p>
             <div style="margin-top: 20px;">
-              <a class="btn btn-primary" id="btn-pix" href="#">Liberar no Pix — R$ 399,00</a>
+              <a class="btn btn-primary" id="btn-pix" href="#">Garantir no Pix — R$ 399,00</a>
             </div>
           </div>
 
-          <div class="price-box" style="border-color: rgba(59, 130, 246, 0.4);">
-            <span class="muted">PARCELAMENTO NO CARTÃO</span>
+          <div class="price-box">
+            <span class="muted">OFERTA PARCELADA</span>
             <h3>12x no Cartão</h3>
             <div class="price-installment">12x de R$ 39,90</div>
-            <p class="muted">Total de R$ 478,80 em 12x para entrar agora e diluir no giro das corridas.</p>
+            <p class="muted">Total de R$ 478,80 em 12 parcelas para diluir no dia a dia das corridas.</p>
             <div style="margin-top: 20px;">
               <a class="btn btn-secondary" id="btn-card" href="#">Parcelar em 12x de R$ 39,90</a>
             </div>
@@ -358,45 +504,79 @@
         </div>
       </div>
     </section>
-
-    <section id="instalar">
-      <div class="container">
-        <h2>Instalação rápida via APK no Android</h2>
-        <p class="section-sub">
-          Sem burocracia de loja: baixe o instalador direto e deixe tudo pronto em poucos toques:
-        </p>
-        <div class="card">
-          <ol>
-            <li>Toque no botão de download para baixar o APK da versão v3.2.</li>
-            <li>Abra o arquivo pelo aviso de download ou pela pasta <strong>Downloads</strong>.</li>
-            <li>Se o sistema pedir, vá em <strong>Configurações</strong> e libere <strong>Permitir desta fonte</strong>.</li>
-            <li>Instale o PEGADOR, abra o app e ative as permissões para rodar com agilidade.</li>
-          </ol>
-          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:16px;">
-            <a class="btn btn-primary" id="btn-download-apk" href="#">Baixar APK v3.2</a>
-            <a class="btn btn-ghost" id="btn-suporte" href="#">Suporte no WhatsApp</a>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>
-    <div class="container footer-flex">
-      <div>
-        <strong>PEGADOR</strong> — Ferramenta independente de apoio ao motorista de aplicativo.
+    <div class="container">
+      <h3>Dúvidas Frequentes</h3>
+      <p class="muted" style="margin-top:4px;">
+        Respostas rápidas sobre o período gratuito, instalação do APK e funcionamento básico.
+      </p>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <h4>Como funciona o teste gratuito?</h4>
+          <p>
+            Você baixa, instala no Android e utiliza livremente por 2 dias de uso ou até atingir 40 corridas aceitas —
+            o que ocorrer primeiro.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h4>Preciso de computador para instalar o APK?</h4>
+          <p>
+            Não. O download e a instalação são feitos direto no próprio aparelho Android seguindo o passo a passo da página.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h4>Posso escolher se os prints vão para a galeria?</h4>
+          <p>
+            Sim. O salvamento de prints na galeria do dispositivo é configurável e pode ser ativado ou desativado conforme a sua preferência.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h4>Como funciona a licença após o período de teste?</h4>
+          <p>
+            Após o encerramento do teste gratuito, a continuidade do uso fica vinculada à ativação da licença pelo
+            <code>ANDROID_ID</code> do aparelho nas condições exibidas na seção de oferta.
+          </p>
+        </div>
       </div>
-      <div class="muted">
-        Licença vinculada ao <code>ANDROID_ID</code> do dispositivo. Use com responsabilidade no trânsito e nas plataformas.
+
+      <!-- Setinha embaixo: restrição de uso de pegadores e isenção de responsabilidade por uso indevido -->
+      <details class="restriction-box">
+        <summary>
+          <span>Restrição de uso de pegadores, automação e isenção de responsabilidade</span>
+          <span class="arrow-icon">▼</span>
+        </summary>
+        <div class="restriction-content">
+          <p>
+            <strong>Restrição de uso:</strong> o uso de ferramentas de leitura de tela, automação de cliques ou
+            captura/atuação em aplicativos de terceiros ("pegadores") pode estar sujeito a regras, termos de uso,
+            restrições técnicas ou penalidades definidas pelas próprias plataformas de mobilidade e pelo sistema operacional.
+          </p>
+          <p>
+            <strong>Isenção de responsabilidade por uso indevido:</strong> o <strong>Clique Automatizado</strong> é fornecido
+            como ferramenta independente de apoio e consulta. Não nos responsabilizamos por bloqueios, suspensões de conta,
+            perdas financeiras, multas, infrações de trânsito, falhas decorrentes de alterações feitas por terceiros ou
+            qualquer uso indevido, abusivo, automatizado além do permitido ou contrário às leis e às regras das plataformas
+            por parte do usuário — sendo toda a responsabilidade do uso exclusivamente de quem opera o dispositivo.
+          </p>
+        </div>
+      </details>
+
+      <div class="footer-flex">
+        <div>
+          <strong>Clique Automatizado</strong> — Ferramenta independente de apoio ao motorista de aplicativo.
+        </div>
+        <div class="muted">
+          Licença vinculada ao <code>ANDROID_ID</code> do aparelho. Sem responsabilidade sobre uso indevido pelo usuário.
+        </div>
       </div>
     </div>
   </footer>
 
   <script>
-    // Link direto da release v3.2 já configurado
     const APK_DOWNLOAD_URL = "https://github.com/carpeaux994-ux/pegador-releases/releases/download/v3.2/app-release.apk";
-
-    // Substitua estes dois links pelos seus checkouts reais (Pix R$ 399,00 e Cartão 12x de R$ 39,90)
     const CHECKOUT_PIX_URL = "https://exemplo.com/checkout-pix-399";
     const CHECKOUT_CARD_URL = "https://exemplo.com/checkout-cartao-12x-3990";
     const WHATSAPP_URL = "https://wa.me/5566999999999";
@@ -404,8 +584,8 @@
     const androidIdInput = document.getElementById("android-id-input");
     const btnPix = document.getElementById("btn-pix");
     const btnCard = document.getElementById("btn-card");
-    const btnDownloadApk = document.getElementById("btn-download-apk");
-    const btnHeroApk = document.getElementById("btn-hero-apk");
+    const btnBaixarApp = document.getElementById("btn-baixar-app");
+    const btnHeroDownload = document.getElementById("btn-hero-download");
     const btnSuporte = document.getElementById("btn-suporte");
 
     function buildCheckoutUrl(baseUrl) {
@@ -421,8 +601,8 @@
     }
 
     androidIdInput.addEventListener("input", syncLinks);
-    btnDownloadApk.href = APK_DOWNLOAD_URL;
-    btnHeroApk.href = APK_DOWNLOAD_URL;
+    btnBaixarApp.href = APK_DOWNLOAD_URL;
+    btnHeroDownload.href = APK_DOWNLOAD_URL;
     btnSuporte.href = WHATSAPP_URL;
     syncLinks();
   </script>
