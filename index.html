@@ -1026,10 +1026,10 @@
   </footer>
 
   <script>
-    const APK_DOWNLOAD_URL = "https://github.com/carpeaux994-ux/pegador-releases/releases/download/v3.2/app-release.apk";
+    const APK_DOWNLOAD_URL = "https://github.com/carpeaux994-ux/pegador-releases/releases/latest/download/FiltraCorrida.apk";
     const CHECKOUT_PIX_URL = "https://mpago.la/33mPqiC";
     const CHECKOUT_CARD_URL = "https://mpago.li/2NkCPGK";
-    const WHATSAPP_URL = "https://wa.me/5566999999999";
+    const WHATSAPP_NUMBER = "5566992453769";
 
     const emailInput = document.getElementById("license-email-input");
     const deviceIdInput = document.getElementById("device-id-input");
@@ -1040,6 +1040,10 @@
     const btnSuporte = document.getElementById("btn-suporte");
 
     function buildCheckoutUrl(baseUrl) {
+      if (/mpago\.(la|li)/i.test(baseUrl)) {
+        return baseUrl;
+      }
+
       const email = emailInput.value.trim();
       const deviceId = deviceIdInput.value.trim();
       const params = new URLSearchParams();
@@ -1056,16 +1060,34 @@
       return `${baseUrl}${sep}${query}`;
     }
 
+    function buildWhatsAppUrl() {
+      const email = emailInput.value.trim();
+      const deviceId = deviceIdInput.value.trim();
+      const linhas = [
+        "Olá! Vim pela página do Filtra Corrida e preciso de ajuda."
+      ];
+
+      if (email || deviceId) {
+        const dados = [
+          email ? `E-mail: ${email}` : null,
+          deviceId ? `ID do aparelho: ${deviceId}` : null
+        ].filter(Boolean).join(" | ");
+        linhas.push(`Conta: ${dados}`);
+      }
+
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(linhas.join("\n"))}`;
+    }
+
     function syncLinks() {
       btnPix.href = buildCheckoutUrl(CHECKOUT_PIX_URL);
       btnCard.href = buildCheckoutUrl(CHECKOUT_CARD_URL);
+      btnSuporte.href = buildWhatsAppUrl();
     }
 
     emailInput.addEventListener("input", syncLinks);
     deviceIdInput.addEventListener("input", syncLinks);
     btnBaixarApp.href = APK_DOWNLOAD_URL;
     btnHeroDownload.href = APK_DOWNLOAD_URL;
-    btnSuporte.href = WHATSAPP_URL;
     syncLinks();
 
     const typingSteps = [
